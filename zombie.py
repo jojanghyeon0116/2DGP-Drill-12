@@ -155,6 +155,9 @@ class Zombie:
     def run_away_from_boy(self):
         pass
 
+    def if_ball_count_less_than_boy(self):4
+        pass
+
     def build_behavior_tree(self):
         # 여기를 채우시오.
         a1 = Action("목적지 설정", self.set_target_location, 800, 800)
