@@ -180,6 +180,7 @@ class Zombie:
         root = chase_or_patrol = Selector('추적 아니면 순찰', chase_boy_if_nearby, patrol)
         c2 = Condition('공의 개수가 소년보다 적은가', self.if_ball_count_less_than_boy)
         a6 = Action('도망', self.run_away_from_boy)
+        escape_sequence = Sequence('소년으로부터 도망', c1, c2, a5)
         self.bt = BehaviorTree(root)
 
 
