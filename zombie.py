@@ -155,8 +155,11 @@ class Zombie:
     def run_away_from_boy(self):
         pass
 
-    def if_ball_count_less_than_boy(self):4
-        pass
+    def if_ball_count_less_than_boy(self):
+        if self.ball_count < common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
 
     def build_behavior_tree(self):
         # 여기를 채우시오.
