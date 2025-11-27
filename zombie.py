@@ -153,7 +153,18 @@ class Zombie:
         return BehaviorTree.SUCCESS
 
     def run_away_from_boy(self):
-        pass
+        self.state = 'Walk'
+        dx,dy = self.x - common.boy.x, self.y - common.boy.y
+        angle = math.atan2(dy, dx)
+        RUN_AWAY_DISTANCE = PIXEL_PER_METER * 50
+        self.tx = self.x + RUN_AWAY_DISTANCE * math.cos(angle)
+        self.ty = self.y + RUN_AWAY_DISTANCE * math.sin(angle)
+        self.move_little_to(self.tx, self.ty)
+        if not self.distance_less_than(self.tx, self.ty, self.x, self.y, 0.5):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
+
 
     def if_ball_count_less_than_boy(self):
         if self.ball_count < common.boy.ball_count:
@@ -178,9 +189,10 @@ class Zombie:
         a5 = Action('다음 순찰 위치 획득', self.get_patrol_location)
         patrol = Sequence('순찰', a5, a2)
         chase_or_patrol = Selector('추적 아니면 순찰', chase_boy_if_nearby, patrol)
+
         c2 = Condition('공의 개수가 소년보다 적은가', self.if_ball_count_less_than_boy)
         a6 = Action('도망', self.run_away_from_boy)
-        escape_sequence = Sequence('소년으로부터 도망', c1, c2, a5)
+        escape_sequence = Sequence('소년으로부터 도망', c1, c2, a6)
         root = chase_or_escape_or_wander = Selector("소년보다 가진 공의 개수가 적으면 도망", escape_sequence, chase_boy_if_nearby,wander)
         self.bt = BehaviorTree(root)
 
