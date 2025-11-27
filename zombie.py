@@ -165,7 +165,7 @@ class Zombie:
         # 여기를 채우시오.
         a1 = Action("목적지 설정", self.set_target_location, 800, 800)
         a2 = Action('목적지로 이동', self.move_to)
-        root = move_to_target_location = Sequence('지정된 목적지로 이동', a1, a2)
+        move_to_target_location = Sequence('지정된 목적지로 이동', a1, a2)
 
         a3 = Action('랜덤 위치 설정', self.set_random_location)
         wander = Sequence('랜덤 위치로 이동', a3, a2)
@@ -177,10 +177,11 @@ class Zombie:
 
         a5 = Action('다음 순찰 위치 획득', self.get_patrol_location)
         patrol = Sequence('순찰', a5, a2)
-        root = chase_or_patrol = Selector('추적 아니면 순찰', chase_boy_if_nearby, patrol)
+        chase_or_patrol = Selector('추적 아니면 순찰', chase_boy_if_nearby, patrol)
         c2 = Condition('공의 개수가 소년보다 적은가', self.if_ball_count_less_than_boy)
         a6 = Action('도망', self.run_away_from_boy)
         escape_sequence = Sequence('소년으로부터 도망', c1, c2, a5)
+        root = chase_or_escape_or_wander = Selector("소년보다 가진 공의 개수가 적으면 도망", escape_sequence, chase_boy_if_nearby,wander)
         self.bt = BehaviorTree(root)
 
 
